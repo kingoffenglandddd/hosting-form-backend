@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hosting Applications</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .card {
+      background: #1f1f2e;
+      padding: 25px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #5865F2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #4752c4;
+    }
+
+    .msg {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Hosting Application</h2>
+
+  <input id="roblox" placeholder="Roblox Username">
+  <input id="discordUser" placeholder="Discord Username">
+  <input id="discordID" placeholder="Discord ID">
+
+  <select id="type">
+    <option value="Bot">Bot</option>
+    <option value="Website">Website</option>
+  </select>
+
+  <button onclick="submitForm()">Submit Application</button>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+function submitForm() {
+  const roblox = document.getElementById("roblox").value.trim();
+  const discordUser = document.getElementById("discordUser").value.trim();
+  const discordID = document.getElementById("discordID").value.trim();
+  const type = document.getElementById("type").value;
+
+  const msg = document.getElementById("msg");
+
+  if (!roblox || !discordUser || !discordID) {
+    msg.style.color = "red";
+    msg.innerText = "Please fill in all fields.";
+    return;
+  }
+
+  msg.style.color = "white";
+  msg.innerText = "Submitting...";
+
+  fetch("http://localhost:3000/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ roblox, discordUser, discordID, type })
+  })
+  .then(res => {
+    if (res.ok) {
+      msg.style.color = "lightgreen";
+      msg.innerText = "Application sent successfully!";
+    } else {
+      msg.style.color = "red";
+      msg.innerText = "Failed to send application.";
+    }
+  })
+  .catch(() => {
+    msg.style.color = "red";
+    msg.innerText = "Server not responding.";
+  });
+}
+</script>
+
+</body>
+</html>
